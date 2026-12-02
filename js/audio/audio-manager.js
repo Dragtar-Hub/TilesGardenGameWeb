@@ -1,31 +1,37 @@
 "use strict";
 
+const ASSETS_ROOT = new URL("../../assets/", import.meta.url);
+
+function assetUrl(relPath) {
+  return new URL(relPath, ASSETS_ROOT).href;
+}
+
 const SFX_PATHS = Object.freeze({
-  click: "./assets/audio/sfx/sfx_ui_click.wav",
-  pickup: "./assets/audio/sfx/sfx_tile_pickup.wav",
-  place: "./assets/audio/sfx/sfx_tile_place.wav",
-  rotate: "./assets/audio/sfx/sfx_tile_rotate.wav",
-  invalid: "./assets/audio/sfx/sfx_tile_invalid.wav",
-  success: "./assets/audio/sfx/sfx_harvest_success.wav",
-  error: "./assets/audio/sfx/sfx_check_error.wav",
-  loan: "./assets/audio/sfx/sfx_loan_null_pair_1.wav",
-  loanReturn: "./assets/audio/sfx/sfx_loan_return.wav",
-  hint: "./assets/audio/sfx/sfx_hint_hologram.wav",
-  reset: "./assets/audio/sfx/sfx_board_reset.wav",
-  dialogue: "./assets/audio/sfx/sfx_dialogue_kiwi.wav",
-  next: "./assets/audio/sfx/sfx_next_level_1.wav",
-  toggle: "./assets/audio/sfx/sfx_audio_toggle.wav"
+  click: assetUrl("audio/sfx/sfx_ui_click.wav"),
+  pickup: assetUrl("audio/sfx/sfx_tile_pickup.wav"),
+  place: assetUrl("audio/sfx/sfx_tile_place.wav"),
+  rotate: assetUrl("audio/sfx/sfx_tile_rotate.wav"),
+  invalid: assetUrl("audio/sfx/sfx_tile_invalid.wav"),
+  success: assetUrl("audio/sfx/sfx_harvest_success.wav"),
+  error: assetUrl("audio/sfx/sfx_check_error.wav"),
+  loan: assetUrl("audio/sfx/sfx_loan_null_pair_1.wav"),
+  loanReturn: assetUrl("audio/sfx/sfx_loan_return.wav"),
+  hint: assetUrl("audio/sfx/sfx_hint_hologram.wav"),
+  reset: assetUrl("audio/sfx/sfx_board_reset.wav"),
+  dialogue: assetUrl("audio/sfx/sfx_dialogue_kiwi.wav"),
+  next: assetUrl("audio/sfx/sfx_next_level_1.wav"),
+  toggle: assetUrl("audio/sfx/sfx_audio_toggle.wav")
 });
 
 const BGM_PATHS = Object.freeze({
-  menu: "./assets/audio/bgm/bgm_main_menu.wav",
-  spring: "./assets/audio/bgm/bgm_spring.wav",
-  sakura: "./assets/audio/bgm/bgm_sakura.wav",
-  autumn: "./assets/audio/bgm/bgm_autumn.wav",
-  burrow: "./assets/audio/bgm/bgm_burrow.wav",
-  winter: "./assets/audio/bgm/bgm_winter.wav",
-  celestial: "./assets/audio/bgm/bgm_celestial.wav",
-  endless_twilight: "./assets/audio/bgm/bgm_endless_twilight.wav"
+  menu: assetUrl("audio/bgm/bgm_main_menu.wav"),
+  spring: assetUrl("audio/bgm/bgm_spring.wav"),
+  sakura: assetUrl("audio/bgm/bgm_sakura.wav"),
+  autumn: assetUrl("audio/bgm/bgm_autumn.wav"),
+  burrow: assetUrl("audio/bgm/bgm_burrow.wav"),
+  winter: assetUrl("audio/bgm/bgm_winter.wav"),
+  celestial: assetUrl("audio/bgm/bgm_celestial.wav"),
+  endless_twilight: assetUrl("audio/bgm/bgm_endless_twilight.wav")
 });
 
 export function createAudioManager() {

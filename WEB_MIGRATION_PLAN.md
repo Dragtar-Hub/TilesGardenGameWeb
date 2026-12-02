@@ -72,7 +72,7 @@ La aplicación funciona completamente en el navegador del estudiante usando `loc
 - [x] Pruebas de payloads XSS en nombres de perfil confirmando renderizado inocuo vía `textContent`.
 - [x] Documentación COP2830 (`SECURITY_AUDIT.md`, `DEPENDENCY_RFC.md`, `LIVE_DEFENSE_GUIDE.md`) e integridad de referencias HTML/CSS/ES6 verificadas.
 
-### Fase 6 — Despliegue en Cloudflare Pages y Entrega en Blackboard
-- [ ] Conectar `Dragtar-Hub/TilesGardenGameWeb` en Cloudflare Pages (`dash.cloudflare.com`) para obtener la URL HTTPS del CDN.
-- [ ] Validar carga desde Blackboard (y mantener versión `.zip` relativa como respaldo si la política CSP de Blackboard restringe orígenes externos).
-- [ ] Documentar el flujo de estado y delegación de eventos para la defensa en vivo.
+### Fase 6 — Despliegue en Cloudflare Pages y Entrega en Blackboard (Completada)
+- [x] Desplegado en Cloudflare CDN: `https://tilesgardengameweb.enison2400.workers.dev/` (HTTPS + CORS `*` verificados).
+- [x] Generado `blackboard/index.html` apuntando al CDN con CSP estricta y resolución de assets vía `import.meta.url`.
+- [x] Respaldo autocontenido generado (`tiles-garden-blackboard-backup.zip`) y documentación completa (`LIVE_DEFENSE_GUIDE.md`) lista para la defensa en vivo.

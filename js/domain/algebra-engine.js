@@ -1,5 +1,11 @@
 "use strict";
 
+const ASSETS_ROOT = new URL("../../assets/", import.meta.url);
+
+function assetUrl(relPath) {
+  return new URL(relPath, ASSETS_ROOT).href;
+}
+
 export const TOTAL_STORY_LEVELS = 50;
 
 export const BIOMES = Object.freeze([
@@ -118,77 +124,77 @@ export const STORY_DIALOGUES = Object.freeze({
   1: Object.freeze([
     {
       speaker: "Kiwi",
-      portrait: "./assets/characters/kiwi/kiwi_happy.png",
+      portrait: assetUrl("characters/kiwi/kiwi_happy.png"),
       text: "¡Bienvenido a la Pradera Primaveral! Aquí sembraremos nuestros primeros cultivos positivos."
     },
     {
       speaker: "Kiwi",
-      portrait: "./assets/characters/kiwi/kiwi_cheer.png",
+      portrait: assetUrl("characters/kiwi/kiwi_cheer.png"),
       text: "Acopla +x a +x² y gira los cuadritos ±1 con la tecla R o clic en Rotar para que su borde coincida con cada barra."
     },
     {
       speaker: "Kiwi",
-      portrait: "./assets/characters/kiwi/kiwi_thinking.png",
+      portrait: assetUrl("characters/kiwi/kiwi_thinking.png"),
       text: "El borde verde es (+) y el borde rojo/azul es (−). Entre cuadritos del mismo signo la unión es neutra."
     }
   ]),
   9: Object.freeze([
     {
       speaker: "Sr. Puffs",
-      portrait: "./assets/characters/mr-puffs/zarigueya_smug.png",
+      portrait: assetUrl("characters/mr-puffs/zarigueya_smug.png"),
       text: "¡Bienvenido al Jardín de Sakura! Entre los cerezos brotan surcos negativos (−x)."
     },
     {
       speaker: "Kiwi",
-      portrait: "./assets/characters/kiwi/kiwi_thinking.png",
+      portrait: assetUrl("characters/kiwi/kiwi_thinking.png"),
       text: "Frente a cada −x, gira +1 para usar su borde negativo (−), ya que (−)(−) = +."
     }
   ]),
   17: Object.freeze([
     {
       speaker: "Sr. Puffs",
-      portrait: "./assets/characters/mr-puffs/zarigueya_smug.png",
+      portrait: assetUrl("characters/mr-puffs/zarigueya_smug.png"),
       text: "Has llegado al Cañón del Ámbar. Aquí las unidades son negativas (−1) y faltarán barras para cerrar el rectángulo."
     },
     {
       speaker: "Sr. Puffs",
-      portrait: "./assets/characters/mr-puffs/zarigueya_pleased.png",
+      portrait: assetUrl("characters/mr-puffs/zarigueya_pleased.png"),
       text: "Usa mi Puesto de Trueque a la derecha: pide un Par Nulo (+x y −x) para sumar cero sin alterar la ecuación."
     }
   ]),
   25: Object.freeze([
     {
       speaker: "Kiwi",
-      portrait: "./assets/characters/kiwi/kiwi_thinking.png",
+      portrait: assetUrl("characters/kiwi/kiwi_thinking.png"),
       text: "¡Qué mística es la Gruta Bioluminiscente! En expresiones como x² − 1 o x² − 9, el término x se cancela por completo."
     },
     {
       speaker: "Sr. Puffs",
-      portrait: "./assets/characters/mr-puffs/zarigueya_smug.png",
+      portrait: assetUrl("characters/mr-puffs/zarigueya_smug.png"),
       text: "Equilibra los pares (+x y −x) desde el Puesto de Trueque para completar el cuadrado perfecto."
     }
   ]),
   33: Object.freeze([
     {
       speaker: "Kiwi",
-      portrait: "./assets/characters/kiwi/kiwi_cheer.png",
+      portrait: assetUrl("characters/kiwi/kiwi_cheer.png"),
       text: "¡Abrígate en el Glaciar Invernal! Ahora trabajaremos con múltiples bloques +x² (2x² y 3x²)."
     },
     {
       speaker: "Sr. Puffs",
-      portrait: "./assets/characters/mr-puffs/zarigueya_pleased.png",
+      portrait: assetUrl("characters/mr-puffs/zarigueya_pleased.png"),
       text: "Agrupa primero todas las baldosas +x² formando un rectángulo compacto y rodéalo con barras x."
     }
   ]),
   41: Object.freeze([
     {
       speaker: "Kiwi",
-      portrait: "./assets/characters/kiwi/kiwi_cheer.png",
+      portrait: assetUrl("characters/kiwi/kiwi_cheer.png"),
       text: "¡Alcanzamos las nubes del Santuario Celestial! Diez pruebas maestras nos esperan en lo alto."
     },
     {
       speaker: "Sr. Puffs",
-      portrait: "./assets/characters/mr-puffs/zarigueya_smug.png",
+      portrait: assetUrl("characters/mr-puffs/zarigueya_smug.png"),
       text: "Aquí 4x² no siempre es 2×2: a veces exige alinearse en fila 4×1, junto a los retos 6x² y 9x²."
     }
   ])
@@ -536,23 +542,23 @@ export function createInitialTray(level) {
 
 export function getTileImagePath(biomeId, tileKind, w = 3, h = 1) {
   const safeBiome = Object.hasOwn(BIOME_LABELS, biomeId) ? biomeId : "spring";
-  const base = `./assets/tiles/${safeBiome}`;
+  const prefix = `tiles/${safeBiome}`;
 
   switch (tileKind) {
     case "pos_x2":
-      return `${base}/tile_pos_x2.png`;
+      return assetUrl(`${prefix}/tile_pos_x2.png`);
     case "neg_x2":
-      return `${base}/tile_neg_x2.png`;
+      return assetUrl(`${prefix}/tile_neg_x2.png`);
     case "pos_x":
-      return w >= h ? `${base}/tile_pos_x_h.png` : `${base}/tile_pos_x_v.png`;
+      return assetUrl(w >= h ? `${prefix}/tile_pos_x_h.png` : `${prefix}/tile_pos_x_v.png`);
     case "neg_x":
-      return w >= h ? `${base}/tile_neg_x_h.png` : `${base}/tile_neg_x_v.png`;
+      return assetUrl(w >= h ? `${prefix}/tile_neg_x_h.png` : `${prefix}/tile_neg_x_v.png`);
     case "pos_unit":
-      return `${base}/tile_pos_unit.png`;
+      return assetUrl(`${prefix}/tile_pos_unit.png`);
     case "neg_unit":
-      return `${base}/tile_neg_unit.png`;
+      return assetUrl(`${prefix}/tile_neg_unit.png`);
     default:
-      return `${base}/tile_pos_unit.png`;
+      return assetUrl(`${prefix}/tile_pos_unit.png`);
   }
 }
 

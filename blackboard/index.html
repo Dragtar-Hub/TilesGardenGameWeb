@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es" data-biome="spring">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' https://tilesgardengameweb.enison2400.workers.dev; script-src 'self' https://tilesgardengameweb.enison2400.workers.dev; style-src 'self' https://tilesgardengameweb.enison2400.workers.dev; img-src 'self' https://tilesgardengameweb.enison2400.workers.dev data:; media-src 'self' https://tilesgardengameweb.enison2400.workers.dev; font-src 'self' https://tilesgardengameweb.enison2400.workers.dev; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="description" content="Tiles Garden: juego educativo accesible para practicar factorización cuadrática con fichas algebraicas en el navegador." />
+  <title>Tiles Garden — Math Fest Fall 2026</title>
+  <link rel="icon" type="image/png" href="https://tilesgardengameweb.enison2400.workers.dev/assets/icon/tiles_garden_icon.png" />
+  <link rel="stylesheet" crossorigin="anonymous" href="https://tilesgardengameweb.enison2400.workers.dev/css/reset.css" />
+  <link rel="stylesheet" crossorigin="anonymous" href="https://tilesgardengameweb.enison2400.workers.dev/css/tokens.css" />
+  <link rel="stylesheet" crossorigin="anonymous" href="https://tilesgardengameweb.enison2400.workers.dev/css/layout.css" />
+  <link rel="stylesheet" crossorigin="anonymous" href="https://tilesgardengameweb.enison2400.workers.dev/css/components.css" />
+  <script type="module" crossorigin="anonymous" src="https://tilesgardengameweb.enison2400.workers.dev/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#app-main">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="brand">
+      <img class="brand__icon" src="https://tilesgardengameweb.enison2400.workers.dev/assets/icon/tiles_garden_icon.png" alt="" width="40" height="40" />
+      <div class="brand__text">
+        <h1 class="brand__title">Tiles Garden</h1>
+        <p class="brand__subtitle">Math Fest Fall 2026</p>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Navegación principal">
+      <button type="button" class="nav-btn" data-action="navigate" data-view="menu" aria-current="page">Menú</button>
+      <button type="button" class="nav-btn" data-action="navigate" data-view="map">Niveles</button>
+      <button type="button" class="nav-btn" data-action="navigate" data-view="play">Tablero</button>
+      <button type="button" class="nav-btn" data-action="navigate" data-view="leaderboard">Salón de la Fama</button>
+    </nav>
+
+    <div class="header-utils">
+      <button type="button" class="btn btn--secondary btn--chip" data-action="navigate" data-view="leaderboard" aria-label="Perfil activo">
+        <span aria-hidden="true">🌱</span>
+        <span id="header-profile-name">Invitado</span>
+      </button>
+      <button type="button" class="btn btn--tertiary" data-action="open-dialog" data-dialog="dialog-howto">Cómo jugar</button>
+      <button type="button" id="btn-mute" class="btn btn--tertiary" data-action="toggle-mute" aria-pressed="false">Sonido: Activo</button>
+    </div>
+  </header>
+
+  <main id="app-main" tabindex="-1">
+    <!-- VISTA 1: MENÚ PRINCIPAL -->
+    <section id="view-menu" class="app-view" aria-labelledby="menu-heading">
+      <article class="hero-card">
+        <div class="hero-card__content">
+          <p class="hero-badge">
+            <span>Bioma activo:</span>
+            <strong id="menu-biome-name">Pradera Primaveral</strong>
+          </p>
+          <h2 id="menu-heading" class="hero-card__title">Tiles Garden</h2>
+          <p class="hero-card__subtitle">
+            Domina la factorización cuadrática construyendo rectángulos perfectos con fichas algebraicas en 6 biomas estacionales.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn--primary btn--lg" data-action="start-story">Jugar Historia</button>
+            <button type="button" class="btn btn--secondary btn--lg" data-action="navigate" data-view="map">Mapa de Niveles</button>
+            <button type="button" class="btn btn--secondary btn--lg" data-action="start-endless">Modo Infinito</button>
+            <button type="button" class="btn btn--tertiary" data-action="open-dialog" data-dialog="dialog-howto">Cómo Jugar</button>
+            <button type="button" class="btn btn--tertiary" data-action="navigate" data-view="leaderboard">Perfiles y Récords</button>
+          </div>
+        </div>
+        <figure class="hero-card__mascot">
+          <img src="https://tilesgardengameweb.enison2400.workers.dev/assets/characters/kiwi/kiwi_happy.png" alt="Kiwi el granjero dando la bienvenida al jardín algebraico" width="180" height="180" />
+          <figcaption class="sr-only">Kiwi, tu guía en el jardín de mosaicos algebraicos.</figcaption>
+        </figure>
+      </article>
+
+      <aside class="biome-preview" aria-labelledby="biome-preview-heading">
+        <h3 id="biome-preview-heading" class="biome-preview__title">Vista previa de biomas (:root)</h3>
+        <div class="biome-preview__list">
+          <button type="button" class="biome-pill" data-action="preview-biome" data-biome="spring" aria-pressed="true">Pradera Primaveral</button>
+          <button type="button" class="biome-pill" data-action="preview-biome" data-biome="sakura" aria-pressed="false">Jardín de Sakura</button>
+          <button type="button" class="biome-pill" data-action="preview-biome" data-biome="autumn" aria-pressed="false">Cañón del Ámbar</button>
+          <button type="button" class="biome-pill" data-action="preview-biome" data-biome="burrow" aria-pressed="false">Gruta Bioluminiscente</button>
+          <button type="button" class="biome-pill" data-action="preview-biome" data-biome="winter" aria-pressed="false">Glaciar Invernal</button>
+          <button type="button" class="biome-pill" data-action="preview-biome" data-biome="celestial" aria-pressed="false">Santuario Celestial</button>
+          <button type="button" class="biome-pill" data-action="preview-biome" data-biome="endless_twilight" aria-pressed="false">Forja de Obsidiana</button>
+        </div>
+      </aside>
+    </section>
+
+    <!-- VISTA 2: MAPA DE NIVELES (6 BIOMAS / 50 NIVELES) -->
+    <section id="view-map" class="app-view" aria-labelledby="map-heading" hidden>
+      <header class="view-header">
+        <div>
+          <h2 id="map-heading">Mapa de Biomas (50 Niveles)</h2>
+          <p id="map-progress-summary" class="view-subtitle">0 / 50 niveles completados</p>
+        </div>
+        <nav class="season-jump" aria-label="Saltar a bioma">
+          <button type="button" class="btn btn--secondary" data-action="select-map-biome" data-biome="spring">1. Primavera</button>
+          <button type="button" class="btn btn--secondary" data-action="select-map-biome" data-biome="sakura">2. Sakura</button>
+          <button type="button" class="btn btn--secondary" data-action="select-map-biome" data-biome="autumn">3. Ámbar</button>
+          <button type="button" class="btn btn--secondary" data-action="select-map-biome" data-biome="burrow">4. Gruta</button>
+          <button type="button" class="btn btn--secondary" data-action="select-map-biome" data-biome="winter">5. Glaciar</button>
+          <button type="button" class="btn btn--secondary" data-action="select-map-biome" data-biome="celestial">6. Celestial</button>
+        </nav>
+      </header>
+
+      <div class="map-layout">
+        <section id="map-biomes-container" class="map-biomes" aria-label="Lista de biomas y niveles">
+          <article id="biome-card-spring" class="biome-card" data-biome-card="spring">
+            <img class="biome-card__art" src="https://tilesgardengameweb.enison2400.workers.dev/assets/map/map_panel_1_spring.png" alt="Ilustración de Pradera Primaveral" loading="lazy" />
+            <div class="biome-card__body">
+              <header class="biome-card__header">
+                <h3>1. Pradera Primaveral</h3>
+                <span class="biome-card__range">Niveles 1–8</span>
+              </header>
+              <ol class="level-list" data-biome-list="spring" aria-label="Niveles de Pradera Primaveral"></ol>
+            </div>
+          </article>
+
+          <article id="biome-card-sakura" class="biome-card" data-biome-card="sakura">
+            <img class="biome-card__art" src="https://tilesgardengameweb.enison2400.workers.dev/assets/map/map_panel_2_sakura.png" alt="Ilustración de Jardín de Sakura" loading="lazy" />
+            <div class="biome-card__body">
+              <header class="biome-card__header">
+                <h3>2. Jardín de Sakura</h3>
+                <span class="biome-card__range">Niveles 9–16</span>
+              </header>
+              <ol class="level-list" data-biome-list="sakura" aria-label="Niveles de Jardín de Sakura"></ol>
+            </div>
+          </article>
+
+          <article id="biome-card-autumn" class="biome-card" data-biome-card="autumn">
+            <img class="biome-card__art" src="https://tilesgardengameweb.enison2400.workers.dev/assets/map/map_panel_3_autumn.png" alt="Ilustración de Cañón del Ámbar" loading="lazy" />
+            <div class="biome-card__body">
+              <header class="biome-card__header">
+                <h3>3. Cañón del Ámbar</h3>
+                <span class="biome-card__range">Niveles 17–24</span>
+              </header>
+              <ol class="level-list" data-biome-list="autumn" aria-label="Niveles de Cañón del Ámbar"></ol>
+            </div>
+          </article>
+
+          <article id="biome-card-burrow" class="biome-card" data-biome-card="burrow">
+            <img class="biome-card__art" src="https://tilesgardengameweb.enison2400.workers.dev/assets/map/map_panel_4_burrow.png" alt="Ilustración de Gruta Bioluminiscente" loading="lazy" />
+            <div class="biome-card__body">
+              <header class="biome-card__header">
+                <h3>4. Gruta Bioluminiscente</h3>
+                <span class="biome-card__range">Niveles 25–32</span>
+              </header>
+              <ol class="level-list" data-biome-list="burrow" aria-label="Niveles de Gruta Bioluminiscente"></ol>
+            </div>
+          </article>
+
+          <article id="biome-card-winter" class="biome-card" data-biome-card="winter">
+            <img class="biome-card__art" src="https://tilesgardengameweb.enison2400.workers.dev/assets/map/map_panel_5_winter.png" alt="Ilustración de Glaciar Invernal" loading="lazy" />
+            <div class="biome-card__body">
+              <header class="biome-card__header">
+                <h3>5. Glaciar Invernal</h3>
+                <span class="biome-card__range">Niveles 33–40</span>
+              </header>
+              <ol class="level-list" data-biome-list="winter" aria-label="Niveles de Glaciar Invernal"></ol>
+            </div>
+          </article>
+
+          <article id="biome-card-celestial" class="biome-card" data-biome-card="celestial">
+            <img class="biome-card__art" src="https://tilesgardengameweb.enison2400.workers.dev/assets/map/map_panel_6_celestial.png" alt="Ilustración de Santuario Celestial" loading="lazy" />
+            <div class="biome-card__body">
+              <header class="biome-card__header">
+                <h3>6. Santuario Celestial</h3>
+                <span class="biome-card__range">Niveles 41–50</span>
+              </header>
+              <ol class="level-list" data-biome-list="celestial" aria-label="Niveles de Santuario Celestial"></ol>
+            </div>
+          </article>
+        </section>
+
+        <aside class="level-inspector" aria-labelledby="inspector-level-title">
+          <h3 id="inspector-level-title" class="level-inspector__title">Nivel 1 · Primeros Brotes</h3>
+          <p id="inspector-equation" class="level-inspector__equation">x² + 3x + 2</p>
+          <p id="inspector-concept" class="level-inspector__concept">Trinomios mónicos con todos los términos positivos.</p>
+          <button type="button" class="btn btn--primary" data-action="play-selected-level">Jugar nivel seleccionado</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VISTA 3: TABLERO DE JUEGO + PUESTO DE TRUEQUE -->
+    <section id="view-play" class="app-view" aria-labelledby="board-heading" hidden>
+      <header class="game-hud" aria-label="Controles de partida">
+        <div class="game-hud__nav">
+          <button type="button" class="btn btn--secondary" data-action="navigate" data-view="menu">Menú</button>
+          <button type="button" class="btn btn--secondary" data-action="navigate" data-view="map">Mapa</button>
+          <button type="button" class="btn btn--secondary" data-action="reset-board">Reiniciar</button>
+          <button type="button" class="btn btn--tertiary" data-action="rotate-tile">Rotar (R)</button>
+          <button type="button" id="btn-remove-tile" class="btn btn--tertiary" data-action="remove-tile" disabled>Quitar ficha (Supr)</button>
+          <button type="button" class="btn btn--tertiary" data-action="show-hint">Pista</button>
+        </div>
+        <div class="game-hud__badges">
+          <span id="hud-stage-badge" class="stage-badge">Nivel 1 · Pradera Primaveral</span>
+          <span id="hud-score-badge" class="score-badge" hidden>Racha: 0 · Puntos: 0</span>
+        </div>
+      </header>
+
+      <section class="equation-bar" aria-label="Expresión objetivo">
+        <p class="equation-label">Factoriza el polinomio formando un rectángulo:</p>
+        <output id="equation-display" class="equation-display" aria-live="polite">x² + 3x + 2</output>
+        <p id="feedback-banner" class="feedback-banner feedback-banner--neutral" role="status" aria-live="polite">
+          Selecciona una ficha de la bandeja y colócala en el tablero.
+        </p>
+      </section>
+
+      <div class="play-workspace">
+        <section class="board-stage" aria-labelledby="board-heading">
+          <h2 id="board-heading" class="sr-only">Tablero de fichas algebraicas</h2>
+
+          <div class="board-axes">
+            <span id="factor-top-readout" class="factor-readout" aria-live="polite">Base: —</span>
+            <span id="factor-left-readout" class="factor-readout" aria-live="polite">Altura: —</span>
+          </div>
+
+          <div id="algebra-board" class="board-grid" role="grid" aria-label="Cuadrícula del tablero algebraico"></div>
+
+          <section class="tile-tray" aria-labelledby="tray-heading">
+            <h3 id="tray-heading" class="tile-tray__title">Fichas disponibles</h3>
+            <div id="tile-tray-list" class="tile-tray__list"></div>
+          </section>
+
+          <div class="board-actions">
+            <button type="button" id="btn-check" class="btn btn--primary btn--lg" data-action="check-board">Comprobar</button>
+            <button type="button" id="btn-next-level" class="btn btn--primary btn--lg" data-action="next-level" hidden>Siguiente nivel</button>
+          </div>
+        </section>
+
+        <aside class="barter-stand" aria-labelledby="barter-title">
+          <header class="barter-stand__header">
+            <h3 id="barter-title">Puesto de Trueque</h3>
+            <p id="barter-subtitle">Pide pares nulos (+x y −x) para completar rectángulos con signos mixtos.</p>
+          </header>
+
+          <div class="barter-stand__controls">
+            <button type="button" class="btn btn--secondary" data-action="loan-null-pair">+ Par Nulo (±x)</button>
+            <button type="button" class="btn btn--secondary" data-action="loan-pos-x">Préstamo +x</button>
+            <button type="button" class="btn btn--secondary" data-action="loan-neg-x">Préstamo −x</button>
+            <button type="button" class="btn btn--tertiary" data-action="return-loans">Devolver préstamos</button>
+          </div>
+
+          <section class="sign-plaque" aria-labelledby="sign-rules-heading">
+            <h4 id="sign-rules-heading" class="sign-plaque__title">Regla de signos</h4>
+            <ul class="sign-plaque__list">
+              <li class="sign-plaque__item sign-plaque__item--pos">[+] × [+] = [+]</li>
+              <li class="sign-plaque__item sign-plaque__item--pos">[−] × [−] = [+]</li>
+              <li class="sign-plaque__item sign-plaque__item--neg">[+] × [−] = [−]</li>
+            </ul>
+            <p class="sign-plaque__tip">Tecla R: rotar ficha · Supr: quitar</p>
+          </section>
+        </aside>
+      </div>
+    </section>
+
+    <!-- VISTA 4: PERFILES LOCALES Y SALÓN DE LA FAMA -->
+    <section id="view-leaderboard" class="app-view" aria-labelledby="leaderboard-heading" hidden>
+      <header class="view-header">
+        <div>
+          <h2 id="leaderboard-heading">Perfiles Locales y Salón de la Fama</h2>
+          <p class="view-subtitle">
+            Los perfiles, estrellas y récords se almacenan localmente en tu navegador (<code>localStorage</code>) sin conexión a servidores externos.
+          </p>
+        </div>
+      </header>
+
+      <div class="leaderboard-grid">
+        <section class="profile-panel" aria-labelledby="profiles-heading">
+          <h3 id="profiles-heading">Perfil de Estudiante</h3>
+
+          <article class="active-profile-card" aria-live="polite">
+            <h4 id="active-profile-name" class="active-profile-card__name">Invitado</h4>
+            <p id="active-profile-stats" class="active-profile-card__stats">Nivel máximo: 1 · Mejor racha: 0</p>
+          </article>
+
+          <form id="profile-form" class="profile-form" novalidate>
+            <fieldset>
+              <legend>Crear nuevo perfil local</legend>
+              <label for="player-name-input">Nombre del jugador (2–24 caracteres)</label>
+              <input
+                id="player-name-input"
+                name="playerName"
+                type="text"
+                required
+                minlength="2"
+                maxlength="24"
+                autocomplete="nickname"
+                placeholder="Ej. Ana García"
+                aria-describedby="player-name-help player-name-error"
+              />
+              <p id="player-name-help" class="form-help">Se guarda únicamente en este navegador.</p>
+              <p id="player-name-error" class="form-error" role="alert" aria-live="assertive"></p>
+              <button type="submit" class="btn btn--primary">Guardar perfil</button>
+            </fieldset>
+          </form>
+
+          <h4 class="profiles-list-heading">Perfiles guardados localmente</h4>
+          <ul id="profiles-list" class="profiles-list" aria-label="Perfiles guardados localmente"></ul>
+        </section>
+
+        <section class="hall-panel" aria-labelledby="hall-heading">
+          <h3 id="hall-heading">Salón de la Fama — Modo Infinito (Top 8 Local)</h3>
+
+          <div class="table-wrap">
+            <table class="hall-table">
+              <caption>Mejores puntajes locales en Noche de Cosecha (Modo Infinito)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">#</th>
+                  <th scope="col">Jugador</th>
+                  <th scope="col">Racha</th>
+                  <th scope="col">Puntaje</th>
+                  <th scope="col">Fecha</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-tbody">
+                <tr>
+                  <td colspan="5">Aún no hay récords registrados en este navegador.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="hall-actions">
+            <button type="button" class="btn btn--primary" data-action="start-endless">Jugar Modo Infinito</button>
+            <button type="button" class="btn btn--tertiary" data-action="reset-leaderboard">Reiniciar récords locales</button>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>COP2830 Web Development I — Tiles Garden (Arquitectura HTML5, CSS :root y Vanilla ES6+ 100% Local)</p>
+  </footer>
+
+  <!-- DIÁLOGOS NATIVOS -->
+  <dialog id="dialog-howto" class="game-dialog" aria-labelledby="howto-title">
+    <article class="dialog-card">
+      <header class="dialog-card__header">
+        <img class="dialog-card__avatar" src="https://tilesgardengameweb.enison2400.workers.dev/assets/characters/kiwi/kiwi_happy.png" alt="Kiwi el granjero explicando las reglas" width="72" height="72" />
+        <div>
+          <h2 id="howto-title">Cómo jugar Tiles Garden</h2>
+          <p class="dialog-card__subtitle">Construye un rectángulo perfecto sin huecos ni sobrantes.</p>
+        </div>
+      </header>
+
+      <div class="dialog-card__body">
+        <ol class="howto-steps">
+          <li>Lee el polinomio objetivo en la barra superior (por ejemplo, <code>x² + 3x + 2</code>).</li>
+          <li>Selecciona las fichas disponibles de la bandeja y colócalas en el tablero formando un rectángulo sólido.</li>
+          <li>Usa el <strong>Puesto de Trueque</strong> para pedir pares nulos (<code>+x</code> y <code>−x</code>) cuando necesites completar signos mixtos.</li>
+          <li>Presiona <strong>Comprobar</strong> para validar las dimensiones <code>(αx + A)(βx + B)</code>.</li>
+        </ol>
+
+        <h3 class="legend-title">Leyenda de fichas</h3>
+        <ul class="tile-legend">
+          <li class="tile-legend__item"><span class="tile-swatch tile-swatch--pos-x2" aria-hidden="true"></span><span><strong>+x²</strong> (Cuadrado positivo)</span></li>
+          <li class="tile-legend__item"><span class="tile-swatch tile-swatch--neg-x2" aria-hidden="true"></span><span><strong>−x²</strong> (Cuadrado negativo)</span></li>
+          <li class="tile-legend__item"><span class="tile-swatch tile-swatch--pos-x" aria-hidden="true"></span><span><strong>+x</strong> (Barra positiva)</span></li>
+          <li class="tile-legend__item"><span class="tile-swatch tile-swatch--neg-x" aria-hidden="true"></span><span><strong>−x</strong> (Barra negativa)</span></li>
+          <li class="tile-legend__item"><span class="tile-swatch tile-swatch--pos-unit" aria-hidden="true"></span><span><strong>+1</strong> (Unidad positiva)</span></li>
+          <li class="tile-legend__item"><span class="tile-swatch tile-swatch--neg-unit" aria-hidden="true"></span><span><strong>−1</strong> (Unidad negativa)</span></li>
+        </ul>
+      </div>
+
+      <footer class="dialog-card__footer">
+        <button type="button" class="btn btn--primary" data-action="close-dialog">Entendido</button>
+      </footer>
+    </article>
+  </dialog>
+
+  <dialog id="dialog-dialogue" class="game-dialog game-dialog--dialogue" aria-labelledby="dialogue-speaker">
+    <article class="dialog-card">
+      <header class="dialog-card__header">
+        <img id="dialogue-portrait" class="dialog-card__avatar" src="https://tilesgardengameweb.enison2400.workers.dev/assets/characters/kiwi/kiwi_happy.png" alt="Retrato del personaje" width="84" height="84" />
+        <div>
+          <h2 id="dialogue-speaker">Kiwi</h2>
+        </div>
+      </header>
+      <div class="dialog-card__body">
+        <p id="dialogue-text">¡Bienvenido a la pradera! Hoy cosecharemos expresiones cuadráticas.</p>
+      </div>
+      <footer class="dialog-card__footer">
+        <button type="button" class="btn btn--tertiary" data-action="close-dialog">Omitir</button>
+        <button type="button" class="btn btn--primary" data-action="dialogue-next">Continuar</button>
+      </footer>
+    </article>
+  </dialog>
+
+  <!-- TEMPLATES SEGUROS DE DOM -->
+  <template id="tpl-level-node">
+    <li class="level-list__item">
+      <button type="button" class="level-node" data-action="select-level"></button>
+    </li>
+  </template>
+
+  <template id="tpl-profile-item">
+    <li class="profiles-list__item">
+      <button type="button" class="btn btn--secondary profile-select-btn" data-action="select-profile"></button>
+      <button type="button" class="btn btn--tertiary profile-delete-btn" data-action="delete-profile" aria-label="Eliminar perfil">Eliminar</button>
+    </li>
+  </template>
+
+  <template id="tpl-leaderboard-row">
+    <tr>
+      <td class="col-rank"></td>
+      <td class="col-player"></td>
+      <td class="col-streak"></td>
+      <td class="col-score"></td>
+      <td class="col-date"></td>
+    </tr>
+  </template>
+
+  <template id="tpl-tile-btn">
+    <button type="button" class="tile-tray__btn" data-action="select-tile">
+      <img class="tile-tray__img" alt="" width="40" height="40" />
+      <span class="tile-tray__label"></span>
+      <span class="tile-tray__count"></span>
+    </button>
+  </template>
+</body>
+</html>
