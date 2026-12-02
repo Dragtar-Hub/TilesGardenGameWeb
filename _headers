@@ -4,5 +4,14 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
 
-/assets/*
+/*.wasm
+  Content-Type: application/wasm
+  Cache-Control: public, max-age=86400
+
+/*.zbin
+  Content-Type: application/octet-stream
+  Cache-Control: public, max-age=86400
+
+/*.pck
+  Content-Type: application/octet-stream
   Cache-Control: public, max-age=86400
