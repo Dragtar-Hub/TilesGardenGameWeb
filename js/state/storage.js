@@ -4,6 +4,10 @@ import { TOTAL_STORY_LEVELS } from "../domain/algebra-engine.js";
 
 const STORAGE_KEY = "tiles_garden_web_v1";
 const MAX_LEADERBOARD_ENTRIES = 8;
+const MAX_PROFILES = 20;
+const PROFILE_ID_RE = /^(guest|prof_[0-9]+_[0-9]+)$/;
+const RUN_ID_RE = /^run_[0-9]+_[0-9]+$/;
+const UNSAFE_UNICODE_RE = /[\u0000-\u001F\u007F-\u009F\u200B-\u200D\u202A-\u202E\u2066-\u2069\uFEFF]/g;
 
 function createDefaultGuestProfile() {
   return {
@@ -30,7 +34,7 @@ export function sanitizePlayerName(raw) {
   if (typeof raw !== "string") {
     return "";
   }
-  return raw.replace(/\s+/g, " ").trim().slice(0, 24);
+  return raw.replace(UNSAFE_UNICODE_RE, "").replace(/\s+/g, " ").trim().slice(0, 24);
 }
 
 function normalizeProfile(rawProfile) {
@@ -39,7 +43,7 @@ function normalizeProfile(rawProfile) {
   }
   const id = typeof rawProfile.id === "string" && rawProfile.id.trim() ? rawProfile.id.trim() : "";
   const name = sanitizePlayerName(rawProfile.name);
-  if (!id || name.length < 2) {
+  if (!PROFILE_ID_RE.test(id) || name.length < 2) {
     return null;
   }
 
@@ -74,13 +78,15 @@ function normalizeLeaderboardEntry(rawEntry) {
     return null;
   }
   const playerName = sanitizePlayerName(rawEntry.playerName);
-  const streak = Math.max(0, Math.trunc(Number(rawEntry.streak) || 0));
-  const score = Math.max(0, Math.trunc(Number(rawEntry.score) || 0));
+  const streak = Math.min(9999, Math.max(0, Math.trunc(Number(rawEntry.streak) || 0)));
+  const score = Math.min(99999999, Math.max(0, Math.trunc(Number(rawEntry.score) || 0)));
   if (playerName.length < 2 || streak <= 0 || score <= 0) {
     return null;
   }
+  const runId = typeof rawEntry.runId === "string" && RUN_ID_RE.test(rawEntry.runId) ? rawEntry.runId : null;
   return {
     id: typeof rawEntry.id === "string" ? rawEntry.id : `rec_${Date.now()}`,
+    runId,
     playerName,
     streak,
     score,
@@ -100,7 +106,7 @@ export function loadStorage() {
     }
 
     const profiles = Array.isArray(parsed.profiles)
-      ? parsed.profiles.map(normalizeProfile).filter(Boolean)
+      ? parsed.profiles.map(normalizeProfile).filter(Boolean).slice(0, MAX_PROFILES)
       : [];
 
     if (!profiles.some((p) => p.id === "guest")) {
@@ -144,6 +150,14 @@ export function getActiveProfile(data) {
 }
 
 export function createProfile(data, rawName) {
+  if (data.profiles.length >= MAX_PROFILES) {
+    return {
+      ok: false,
+      error: "Límite de 20 perfiles locales alcanzado. Elimina uno para crear otro.",
+      data
+    };
+  }
+
   const cleanName = sanitizePlayerName(rawName);
   if (cleanName.length < 2 || cleanName.length > 24) {
     return { ok: false, error: "El nombre debe tener entre 2 y 24 caracteres.", data };
@@ -220,7 +234,7 @@ export function recordStoryCompletion(data, levelNumber) {
   return next;
 }
 
-export function recordEndlessResult(data, streak, score) {
+export function recordEndlessResult(data, streak, score, runId = null) {
   if (streak <= 0 || score <= 0) {
     return data;
   }
@@ -236,15 +250,37 @@ export function recordEndlessResult(data, streak, score) {
     };
   });
 
-  const newEntry = {
-    id: `rec_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
-    playerName: active.name,
-    streak,
-    score,
-    dateIso: new Date().toISOString()
-  };
+  const safeRunId = typeof runId === "string" && RUN_ID_RE.test(runId) ? runId : null;
+  const nowIso = new Date().toISOString();
+  const existingIdx = safeRunId
+    ? data.leaderboard.findIndex((entry) => entry.runId === safeRunId)
+    : -1;
 
-  const nextLeaderboard = [...data.leaderboard, newEntry]
+  const nextPool = existingIdx !== -1
+    ? data.leaderboard.map((entry, idx) =>
+        idx === existingIdx
+          ? {
+              ...entry,
+              playerName: active.name,
+              streak: Math.max(entry.streak, streak),
+              score: Math.max(entry.score, score),
+              dateIso: nowIso
+            }
+          : entry
+      )
+    : [
+        ...data.leaderboard,
+        {
+          id: `rec_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+          runId: safeRunId,
+          playerName: active.name,
+          streak,
+          score,
+          dateIso: nowIso
+        }
+      ];
+
+  const nextLeaderboard = nextPool
     .sort((a, b) => b.score - a.score || b.streak - a.streak)
     .slice(0, MAX_LEADERBOARD_ENTRIES);
 

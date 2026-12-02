@@ -59,6 +59,7 @@ const appState = {
   levelSolved: false,
   endlessStreak: 0,
   endlessScore: 0,
+  endlessRunId: null,
   dialogueQueue: [],
   dialogueIndex: 0,
   seenDialogueLevels: new Set(),
@@ -195,6 +196,7 @@ function startEndlessRound(roundNumber) {
   if (roundNumber === 1) {
     appState.endlessStreak = 0;
     appState.endlessScore = 0;
+    appState.endlessRunId = `run_${Date.now()}_${Math.floor(Math.random() * 1000)}`;
   }
   const levelModel = generateEndlessLevel(roundNumber, appState.level);
   loadPlayLevel(levelModel, ENDLESS_BIOME.id, false);
@@ -263,7 +265,10 @@ function placeOrMoveTileAt(col, row) {
     return;
   }
 
-  const draft = createTile(kind, 0, 0, false);
+  const baseCount = createInitialTray(appState.level)[kind] || 0;
+  const currentlyPlacedOfKind = appState.placedTiles.filter((t) => t.kind === kind).length;
+  const isLoaned = currentlyPlacedOfKind >= baseCount;
+  const draft = createTile(kind, 0, 0, isLoaned);
   const clampedCol = Math.max(0, Math.min(cols - draft.w, col));
   const clampedRow = Math.max(0, Math.min(rows - draft.h, row));
   draft.col = clampedCol;
@@ -351,15 +356,24 @@ function moveSelectedTileByDelta(dCol, dRow) {
   }
 }
 
+function getTotalOwnedKind(kind) {
+  const placed = appState.placedTiles.filter((t) => t.kind === kind).length;
+  return placed + (appState.tray[kind] || 0);
+}
+
 function loanFromBarter(kind) {
   if (!appState.level || appState.levelSolved) {
     return;
   }
 
+  const baseTray = createInitialTray(appState.level);
+  const maxPosX = baseTray.pos_x + 4;
+  const maxNegX = baseTray.neg_x + 4;
+
   if (kind === "null_pair") {
-    if (appState.nullPairsLoaned >= 4) {
+    if (appState.nullPairsLoaned >= 4 || getTotalOwnedKind("pos_x") >= maxPosX || getTotalOwnedKind("neg_x") >= maxNegX) {
       audio.playSfx("invalid");
-      setFeedbackBanner("Máximo 4 pares nulos prestados por nivel.", "error");
+      setFeedbackBanner("Máximo 4 pares nulos o fichas x adicionales por nivel.", "error");
       return;
     }
     appState.nullPairsLoaned += 1;
@@ -369,6 +383,12 @@ function loanFromBarter(kind) {
     audio.playSfx("loan");
     setFeedbackBanner("Préstamo recibido: +1 barra (+x) y +1 barra (−x). La suma total no cambia.", "loan");
   } else {
+    const limit = kind === "pos_x" ? maxPosX : maxNegX;
+    if (getTotalOwnedKind(kind) >= limit) {
+      audio.playSfx("invalid");
+      setFeedbackBanner(`Máximo 4 préstamos de ${kind === "pos_x" ? "+x" : "−x"} por nivel.`, "error");
+      return;
+    }
     appState.tray[kind] = (appState.tray[kind] || 0) + 1;
     appState.selectedTrayKind = kind;
     audio.playSfx("loan");
@@ -430,7 +450,12 @@ function checkCurrentBoard() {
   } else {
     appState.endlessStreak += 1;
     appState.endlessScore += appState.endlessStreak * 100;
-    appState.storage = recordEndlessResult(appState.storage, appState.endlessStreak, appState.endlessScore);
+    appState.storage = recordEndlessResult(
+      appState.storage,
+      appState.endlessStreak,
+      appState.endlessScore,
+      appState.endlessRunId
+    );
     setFeedbackBanner(
       `${report.message} · ¡Racha ${appState.endlessStreak} (+${appState.endlessStreak * 100} pts)!`,
       "success"
