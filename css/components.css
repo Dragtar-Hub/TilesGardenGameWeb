@@ -1,26 +1,636 @@
-/* UI Components (BEM) consuming :root design tokens */
-button {
-  cursor: pointer;
-  padding: var(--space-sm) var(--space-md);
-  border: var(--border-thin) solid var(--color-accent-primary);
+/* ==========================================================================
+   components.css — Modular BEM UI Components consuming :root design tokens
+   ========================================================================== */
+
+/* Header & Brand */
+.brand__icon {
   border-radius: var(--radius-sm);
-  background-color: var(--color-accent-primary);
-  color: hsl(0, 0%, 100%);
-  transition: background-color 0.2s ease-out, transform 0.15s ease-out;
+  border: var(--border-thin) solid var(--color-card-border);
 }
 
-button:hover {
-  background-color: var(--color-accent-primary-hover);
+.brand__title {
+  font-family: var(--font-display);
+  font-size: var(--font-size-lg);
+  line-height: 1.15;
+  color: var(--color-text-primary);
 }
 
-button:focus-visible {
-  outline: 3px solid var(--color-accent-secondary);
+.brand__subtitle {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+/* Navigation Buttons */
+.nav-btn {
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-med) solid var(--color-secondary-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-secondary-bg);
+  color: var(--color-secondary-text);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease-out, color 0.2s ease-out, border-color 0.2s ease-out;
+}
+
+.nav-btn:hover {
+  background-color: var(--color-secondary-hover);
+}
+
+.nav-btn[aria-current="page"] {
+  background-color: var(--color-primary-bg);
+  border-color: var(--color-primary-border);
+  color: var(--color-primary-text);
+}
+
+.nav-btn:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
   outline-offset: 2px;
 }
 
-.app-view {
-  background-color: var(--color-bg-surface);
-  border: var(--border-thin) solid var(--color-border-subtle);
+/* Tactile Farm Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  border-width: var(--border-med) var(--border-med) 4px var(--border-med);
+  border-style: solid;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease-out, transform 0.15s ease-out, opacity 0.2s ease-out;
+}
+
+.btn--lg {
+  padding: var(--space-3) var(--space-5);
+  font-size: var(--font-size-lg);
+}
+
+.btn--primary {
+  background-color: var(--color-primary-bg);
+  border-color: var(--color-primary-border);
+  color: var(--color-primary-text);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-hover);
+}
+
+.btn--secondary {
+  background-color: var(--color-secondary-bg);
+  border-color: var(--color-secondary-border);
+  color: var(--color-secondary-text);
+}
+
+.btn--secondary:hover {
+  background-color: var(--color-secondary-hover);
+}
+
+.btn--tertiary {
+  background-color: var(--color-tertiary-bg);
+  border-color: var(--color-tertiary-border);
+  color: var(--color-tertiary-text);
+}
+
+.btn--tertiary:hover {
+  background-color: var(--color-tertiary-hover);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* Menu Hero Card */
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-card-bg);
+  background-image: linear-gradient(to right, var(--color-hero-overlay), var(--color-hero-overlay)), var(--bg-menu-image);
+  background-size: cover;
+  background-position: center;
+  border: var(--border-thick) solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.hero-card__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  background-color: var(--color-banner-bg);
+  border: var(--border-thin) solid var(--color-banner-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-banner-text);
+  font-size: var(--font-size-sm);
+}
+
+.hero-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+  color: var(--color-text-primary);
+}
+
+.hero-card__subtitle {
+  max-width: 52ch;
+  font-size: var(--font-size-lg);
+  color: var(--color-text-primary);
+}
+
+.hero-card__mascot {
+  justify-self: center;
+}
+
+/* Biome Preview Strip */
+.biome-preview {
+  padding: var(--space-4);
+  background-color: var(--color-panel-bg);
+  border: var(--border-med) solid var(--color-panel-border);
   border-radius: var(--radius-md);
-  padding: var(--space-lg);
+}
+
+.biome-preview__title {
+  margin-bottom: var(--space-3);
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+}
+
+.biome-pill {
+  min-height: 2.5rem;
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-med) solid var(--color-secondary-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-secondary-bg);
+  color: var(--color-secondary-text);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease-out, border-color 0.2s ease-out;
+}
+
+.biome-pill:hover {
+  background-color: var(--color-secondary-hover);
+}
+
+.biome-pill[aria-pressed="true"] {
+  background-color: var(--color-primary-bg);
+  border-color: var(--color-primary-border);
+  color: var(--color-primary-text);
+}
+
+.biome-pill:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+/* View Headers & Cards */
+.view-header {
+  padding: var(--space-4);
+  background-color: var(--color-panel-bg);
+  border: var(--border-med) solid var(--color-panel-border);
+  border-radius: var(--radius-md);
+}
+
+.view-subtitle {
+  color: var(--color-text-muted);
+  margin-top: var(--space-1);
+}
+
+.biome-card {
+  overflow: hidden;
+  background-color: var(--color-card-bg);
+  border: var(--border-med) solid var(--color-card-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.biome-card__art {
+  width: 100%;
+  height: 9rem;
+  object-fit: cover;
+  border-bottom: var(--border-med) solid var(--color-card-border);
+}
+
+.biome-card__body {
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.biome-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.biome-card__range {
+  font-size: var(--font-size-xs);
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.level-node {
+  width: 100%;
+  min-height: 2.75rem;
+  border: var(--border-med) solid var(--color-secondary-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-secondary-bg);
+  color: var(--color-secondary-text);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.level-inspector {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background-color: var(--color-panel-bg);
+  border: var(--border-med) solid var(--color-panel-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+}
+
+.level-inspector__equation {
+  padding: var(--space-3);
+  background-color: var(--color-plaque-bg);
+  border: var(--border-thin) solid var(--color-plaque-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-lg);
+  font-weight: 800;
+  text-align: center;
+}
+
+/* Play HUD & Workspace */
+.game-hud {
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-panel-bg);
+  border: var(--border-med) solid var(--color-panel-border);
+  border-radius: var(--radius-md);
+}
+
+.stage-badge,
+.score-badge {
+  padding: var(--space-1) var(--space-3);
+  background-color: var(--color-banner-bg);
+  border: var(--border-thin) solid var(--color-banner-border);
+  border-radius: var(--radius-pill);
+  color: var(--color-banner-text);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+}
+
+.equation-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background-color: var(--color-card-bg);
+  border: var(--border-med) solid var(--color-card-border);
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.equation-label {
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.equation-display {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 800;
+  color: var(--color-equation-ink);
+}
+
+.feedback-banner {
+  width: 100%;
+  max-width: 48rem;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  border: var(--border-med) solid var(--status-neutral-border);
+  font-weight: 700;
+}
+
+.feedback-banner--neutral {
+  background-color: var(--status-neutral-bg);
+  border-color: var(--status-neutral-border);
+  color: var(--status-neutral-text);
+}
+
+.feedback-banner--success {
+  background-color: var(--status-success-bg);
+  border-color: var(--status-success-border);
+  color: var(--status-success-text);
+}
+
+.feedback-banner--error {
+  background-color: var(--status-error-bg);
+  border-color: var(--status-error-border);
+  color: var(--status-error-text);
+}
+
+.feedback-banner--loan {
+  background-color: var(--status-loan-bg);
+  border-color: var(--status-loan-border);
+  color: var(--status-loan-text);
+}
+
+.board-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background-color: var(--color-panel-bg);
+  border: var(--border-med) solid var(--color-panel-border);
+  border-radius: var(--radius-md);
+}
+
+.factor-readout {
+  padding: var(--space-1) var(--space-3);
+  background-color: var(--color-plaque-bg);
+  border: var(--border-thin) solid var(--color-plaque-border);
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+}
+
+.board-grid {
+  min-height: 20rem;
+  border: var(--border-thick) solid var(--color-board-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-board-bg);
+  background-image:
+    linear-gradient(to right, var(--color-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--color-grid-line) 1px, transparent 1px);
+  background-size: 2.5rem 2.5rem;
+}
+
+.tile-tray {
+  padding: var(--space-3);
+  background-color: var(--color-plaque-bg);
+  border: var(--border-thin) solid var(--color-plaque-border);
+  border-radius: var(--radius-sm);
+}
+
+.tile-tray__title {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-base);
+}
+
+.barter-stand {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background-color: var(--color-panel-bg);
+  border: var(--border-med) solid var(--color-panel-border);
+  border-radius: var(--radius-md);
+}
+
+.barter-stand__header {
+  padding: var(--space-3);
+  background-color: var(--color-banner-bg);
+  border: var(--border-med) solid var(--color-banner-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-banner-text);
+}
+
+.barter-stand__header p {
+  font-size: var(--font-size-sm);
+  margin-top: var(--space-1);
+}
+
+.sign-plaque {
+  padding: var(--space-3);
+  background-color: var(--color-plaque-bg);
+  border: var(--border-thin) solid var(--color-plaque-border);
+  border-radius: var(--radius-sm);
+}
+
+.sign-plaque__title {
+  margin-bottom: var(--space-2);
+}
+
+.sign-plaque__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-weight: 700;
+}
+
+.sign-plaque__tip {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+/* Tile Legend Swatches */
+.tile-swatch {
+  display: inline-block;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: var(--radius-sm);
+  border: var(--border-med) solid var(--color-text-primary);
+  flex-shrink: 0;
+}
+
+.tile-swatch--pos-x2 { background-color: var(--tile-pos-x2); }
+.tile-swatch--neg-x2 { background-color: var(--tile-neg-x2); }
+.tile-swatch--pos-x { background-color: var(--tile-pos-x); }
+.tile-swatch--neg-x { background-color: var(--tile-neg-x); }
+.tile-swatch--pos-unit { background-color: var(--tile-pos-unit); }
+.tile-swatch--neg-unit { background-color: var(--tile-neg-unit); }
+
+/* Profiles & Hall of Fame Table */
+.profile-panel,
+.hall-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  background-color: var(--color-card-bg);
+  border: var(--border-med) solid var(--color-card-border);
+  border-radius: var(--radius-md);
+}
+
+.active-profile-card {
+  padding: var(--space-3);
+  background-color: var(--color-plaque-bg);
+  border: var(--border-thin) solid var(--color-plaque-border);
+  border-radius: var(--radius-sm);
+}
+
+.profile-form fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: var(--border-thin) solid var(--color-plaque-border);
+  border-radius: var(--radius-sm);
+}
+
+.profile-form legend {
+  font-weight: 700;
+  padding-inline: var(--space-2);
+}
+
+.profile-form label {
+  font-weight: 700;
+  font-size: var(--font-size-sm);
+}
+
+.profile-form input {
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-med) solid var(--color-secondary-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-card-bg);
+  color: var(--color-text-primary);
+}
+
+.profile-form input:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.form-help {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
+
+.form-error {
+  min-height: 1.25rem;
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--status-error-text);
+}
+
+.hall-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.hall-table caption {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: 700;
+  color: var(--color-text-muted);
+  text-align: left;
+}
+
+.hall-table th,
+.hall-table td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: var(--border-thin) solid var(--color-plaque-border);
+  text-align: left;
+}
+
+.hall-table thead th {
+  background-color: var(--color-banner-bg);
+  color: var(--color-banner-text);
+}
+
+.hall-table tbody tr:nth-child(even) {
+  background-color: var(--color-plaque-bg);
+}
+
+/* Native <dialog> Modals */
+.game-dialog {
+  width: min(92vw, 38rem);
+  padding: 0;
+  border: var(--border-thick) solid var(--color-card-border);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-card-bg);
+  color: var(--color-text-primary);
+  box-shadow: var(--shadow-dialog);
+}
+
+.game-dialog::backdrop {
+  background-color: hsla(25, 45%, 8%, 0.65);
+}
+
+.dialog-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+
+.dialog-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.dialog-card__avatar {
+  border-radius: var(--radius-md);
+  border: var(--border-med) solid var(--color-card-border);
+  background-color: var(--color-plaque-bg);
+}
+
+.dialog-card__subtitle {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-muted);
+}
+
+.howto-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-left: var(--space-5);
+  list-style: decimal;
+}
+
+.legend-title {
+  margin-top: var(--space-4);
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-base);
+}
+
+.tile-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: var(--space-2);
+}
+
+.tile-legend__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  background-color: var(--color-plaque-bg);
+  border-radius: var(--radius-sm);
+}
+
+.dialog-card__footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
 }

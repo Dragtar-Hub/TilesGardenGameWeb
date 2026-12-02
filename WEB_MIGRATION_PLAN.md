@@ -54,13 +54,13 @@ La aplicación funciona completamente en el navegador del estudiante usando `loc
 - [x] Convención estricta en **minúsculas** para todas las carpetas y archivos.
 - [x] Esqueleto inicial: `index.html`, `css/{reset,tokens,layout,components}.css`, `js/app.js`, subdirectorios `js/{domain,state,ui,audio}/` y `assets/`.
 
-### Fase 2 — HTML5 Semántico y Accesibilidad WCAG 2.1 AA
-- [ ] Estructura con `<header>`, `<nav>`, un único `<main>`, `<section>`, `<article>`, `<dialog>` nativo y `<table>` accesible (`<caption>`, `<thead>`, `<th scope="col">`) para el Salón de la Fama local.
-- [ ] Cero `<div>` usados como botones; `<label for="...">` en todos los campos; regiones `aria-live="polite"` para retroalimentación matemática; navegación completa por teclado.
+### Fase 2 — HTML5 Semántico y Accesibilidad WCAG 2.1 AA (Completada)
+- [x] Estructura con `<header>`, `<nav>`, un único `<main>`, `<section>`, `<article>`, `<dialog>` nativo y `<table>` accesible (`<caption>`, `<thead>`, `<th scope="col">`) para el Salón de la Fama local.
+- [x] Cero `<div>` usados como botones; `<label for="...">` en todos los campos; regiones `aria-live="polite"` para retroalimentación matemática; navegación completa por teclado.
 
-### Fase 3 — CSS Modular, Tokens `:root` y Diseño Responsivo
-- [ ] Variables HSL en `:root` para *Warm Pasture* y los 6 biomas + Endless Twilight.
-- [ ] Diseño **Mobile-First** con CSS Grid (macro-estructura), Flexbox (micro-estructura), unidades relativas (`rem`, `%`, `vw`/`vh`), `border-box` universal y transiciones explícitas.
+### Fase 3 — CSS Modular, Tokens `:root` y Diseño Responsivo (Completada)
+- [x] Variables HSL en `:root` para *Warm Pasture* y los 6 biomas + Endless Twilight.
+- [x] Diseño **Mobile-First** con CSS Grid (macro-estructura), Flexbox (micro-estructura), unidades relativas (`rem`, `%`, `vw`/`vh`), `border-box` universal y transiciones explícitas.
 
 ### Fase 4 — Motor de Juego en Vanilla ES6+
 - [ ] Traducir lógica matemática (`AlgebraLevel`, estrategias Historia/Infinito, fábrica de fichas `±x²`, `±x`, `±1` y `GeometryValidator`).

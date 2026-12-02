@@ -1,43 +1,244 @@
-/* Macro-layout (CSS Grid) & Micro-layout (Flexbox) - Mobile-First */
+/* ==========================================================================
+   layout.css — Mobile-First CSS Grid (Macro) & Flexbox (Micro)
+   ========================================================================== */
+
 body {
   display: grid;
   grid-template-rows: auto 1fr auto;
-  background-color: var(--color-bg-canvas);
+  background-color: var(--color-backdrop);
   color: var(--color-text-primary);
-  font-family: var(--font-family-base);
-}
-
-.site-header,
-.site-footer {
-  padding: var(--space-md);
-  background-color: var(--color-bg-surface);
-  border-color: var(--color-border-subtle);
+  font-family: var(--font-body);
+  font-size: var(--font-size-base);
+  transition: background-color 0.3s ease-out, color 0.3s ease-out;
 }
 
 .site-header {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-md);
-  border-bottom: var(--border-thin) solid var(--color-border-subtle);
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--color-panel-bg);
+  border-bottom: var(--border-med) solid var(--color-panel-border);
 }
 
-.site-header nav {
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.main-nav {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-sm);
+  gap: var(--space-2);
+}
+
+.header-utils {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }
 
 main {
-  width: min(100%, 72rem);
+  width: min(100%, 76rem);
   margin-inline: auto;
-  padding: var(--space-lg) var(--space-md);
+  padding: var(--space-4);
+}
+
+.app-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Menu Hero */
+.hero-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: center;
+  padding: var(--space-5);
+}
+
+.hero-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.biome-preview__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* Map View */
+.view-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.season-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.map-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.map-biomes {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.level-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(3.25rem, 1fr));
+  gap: var(--space-2);
+}
+
+/* Play View */
+.game-hud {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.game-hud__nav,
+.game-hud__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.play-workspace {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.board-axes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.tile-tray__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.board-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.barter-stand__controls {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2);
+}
+
+/* Leaderboard & Profiles */
+.leaderboard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.hall-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
 }
 
 .site-footer {
-  border-top: var(--border-thin) solid var(--color-border-subtle);
-  font-size: var(--font-size-sm);
+  padding: var(--space-4);
+  background-color: var(--color-panel-bg);
+  border-top: var(--border-med) solid var(--color-panel-border);
   color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
   text-align: center;
+}
+
+/* Tablet Breakpoint (>= 48rem / 768px) */
+@media (min-width: 48rem) {
+  .site-header {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-5);
+  }
+
+  main {
+    padding: var(--space-6) var(--space-5);
+  }
+
+  .hero-card {
+    grid-template-columns: 1fr auto;
+    padding: var(--space-6);
+  }
+
+  .hero-actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .map-biomes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .leaderboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .game-hud {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* Desktop Breakpoint (>= 64rem / 1024px) */
+@media (min-width: 64rem) {
+  .map-layout {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+  }
+
+  .map-biomes {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .level-inspector {
+    position: sticky;
+    top: var(--space-4);
+  }
+
+  .play-workspace {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+  }
+}
+
+@media (min-width: 74rem) {
+  .map-biomes {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
