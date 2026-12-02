@@ -634,3 +634,252 @@
   justify-content: flex-end;
   gap: var(--space-2);
 }
+
+/* ==========================================================================
+   Phase 4: Interactive Board Grid, Tiles, Polarity Edges, Map & Profile States
+   ========================================================================== */
+
+.board-grid {
+  display: grid;
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  min-height: 0;
+  background-size: auto;
+}
+
+.board-grid--standard {
+  grid-template-columns: repeat(16, minmax(0, 1fr));
+  grid-template-rows: repeat(9, minmax(0, 1fr));
+  aspect-ratio: 16 / 9;
+}
+
+.board-grid--master {
+  grid-template-columns: repeat(20, minmax(0, 1fr));
+  grid-template-rows: repeat(11, minmax(0, 1fr));
+  aspect-ratio: 20 / 11;
+}
+
+.board-cell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: 1px solid var(--color-grid-line);
+  background: transparent;
+  cursor: pointer;
+}
+
+.board-cell:hover {
+  background-color: hsla(45, 80%, 60%, 0.16);
+}
+
+.board-cell:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: -2px;
+  z-index: 4;
+}
+
+.board-tile {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: var(--border-med) solid var(--color-text-primary);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-color: var(--color-card-bg);
+  cursor: pointer;
+  transition: transform 0.15s ease-out, box-shadow 0.15s ease-out;
+}
+
+.board-tile--selected {
+  z-index: 3;
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+  transform: scale(1.02);
+}
+
+.board-tile--loaned {
+  border-style: dashed;
+}
+
+.board-tile:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: -2px;
+  z-index: 4;
+}
+
+.board-tile__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  pointer-events: none;
+}
+
+.board-tile__label {
+  position: relative;
+  z-index: 1;
+  padding: 0.1rem 0.35rem;
+  border-radius: var(--radius-sm);
+  background-color: hsla(40, 100%, 99%, 0.86);
+  color: hsl(25, 36%, 14%);
+  font-size: var(--font-size-xs);
+  font-weight: 800;
+  pointer-events: none;
+}
+
+/* Polarity indicators on ±1 unit tiles */
+.tile-edge {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.tile-edge--top { top: 0; left: 15%; right: 15%; height: 4px; }
+.tile-edge--bottom { bottom: 0; left: 15%; right: 15%; height: 4px; }
+.tile-edge--left { left: 0; top: 15%; bottom: 15%; width: 4px; }
+.tile-edge--right { right: 0; top: 15%; bottom: 15%; width: 4px; }
+
+.tile-edge--pos { background-color: var(--edge-pos); }
+.tile-edge--neg { background-color: var(--edge-neg); }
+
+/* CSS Grid coordinates (columns 1..20, rows 1..11, spans 1/3) */
+.col-1 { grid-column-start: 1; }
+.col-2 { grid-column-start: 2; }
+.col-3 { grid-column-start: 3; }
+.col-4 { grid-column-start: 4; }
+.col-5 { grid-column-start: 5; }
+.col-6 { grid-column-start: 6; }
+.col-7 { grid-column-start: 7; }
+.col-8 { grid-column-start: 8; }
+.col-9 { grid-column-start: 9; }
+.col-10 { grid-column-start: 10; }
+.col-11 { grid-column-start: 11; }
+.col-12 { grid-column-start: 12; }
+.col-13 { grid-column-start: 13; }
+.col-14 { grid-column-start: 14; }
+.col-15 { grid-column-start: 15; }
+.col-16 { grid-column-start: 16; }
+.col-17 { grid-column-start: 17; }
+.col-18 { grid-column-start: 18; }
+.col-19 { grid-column-start: 19; }
+.col-20 { grid-column-start: 20; }
+
+.row-1 { grid-row-start: 1; }
+.row-2 { grid-row-start: 2; }
+.row-3 { grid-row-start: 3; }
+.row-4 { grid-row-start: 4; }
+.row-5 { grid-row-start: 5; }
+.row-6 { grid-row-start: 6; }
+.row-7 { grid-row-start: 7; }
+.row-8 { grid-row-start: 8; }
+.row-9 { grid-row-start: 9; }
+.row-10 { grid-row-start: 10; }
+.row-11 { grid-row-start: 11; }
+
+.span-w-1 { grid-column-end: span 1; }
+.span-w-3 { grid-column-end: span 3; }
+.span-h-1 { grid-row-end: span 1; }
+.span-h-3 { grid-row-end: span 3; }
+
+/* Tile Tray Buttons */
+.tile-tray__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-med) solid var(--color-secondary-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-secondary-bg);
+  color: var(--color-secondary-text);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease-out, border-color 0.2s ease-out;
+}
+
+.tile-tray__btn:hover:not(:disabled) {
+  background-color: var(--color-secondary-hover);
+}
+
+.tile-tray__btn[aria-pressed="true"] {
+  background-color: var(--color-primary-bg);
+  border-color: var(--color-primary-border);
+  color: var(--color-primary-text);
+}
+
+.tile-tray__btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.tile-tray__btn:focus-visible {
+  outline: 3px solid var(--color-focus-ring);
+  outline-offset: 2px;
+}
+
+.tile-tray__img {
+  width: 1.75rem;
+  height: 1.75rem;
+  object-fit: contain;
+}
+
+.tile-tray__count {
+  font-size: var(--font-size-xs);
+  opacity: 0.9;
+}
+
+/* Map Level Node States */
+.level-node--completed {
+  background-color: var(--color-primary-bg);
+  border-color: var(--color-primary-border);
+  color: var(--color-primary-text);
+}
+
+.level-node--selected {
+  box-shadow: 0 0 0 3px var(--color-focus-ring);
+}
+
+.level-node--locked,
+.level-node:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Saved Profiles List */
+.profiles-list-heading {
+  font-size: var(--font-size-base);
+}
+
+.profiles-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.profiles-list__item {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+
+.profile-select-btn {
+  flex: 1;
+  justify-content: flex-start;
+}
+
+.profiles-list__item--active .profile-select-btn {
+  background-color: var(--color-primary-bg);
+  border-color: var(--color-primary-border);
+  color: var(--color-primary-text);
+}
+

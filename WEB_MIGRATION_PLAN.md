@@ -62,10 +62,10 @@ La aplicación funciona completamente en el navegador del estudiante usando `loc
 - [x] Variables HSL en `:root` para *Warm Pasture* y los 6 biomas + Endless Twilight.
 - [x] Diseño **Mobile-First** con CSS Grid (macro-estructura), Flexbox (micro-estructura), unidades relativas (`rem`, `%`, `vw`/`vh`), `border-box` universal y transiciones explícitas.
 
-### Fase 4 — Motor de Juego en Vanilla ES6+
-- [ ] Traducir lógica matemática (`AlgebraLevel`, estrategias Historia/Infinito, fábrica de fichas `±x²`, `±x`, `±1` y `GeometryValidator`).
-- [ ] Tablero interactivo con **delegación de eventos** y atributos `data-*`.
-- [ ] Gestión de estado local y persistencia segura en `localStorage` (perfiles locales + Salón de la Fama local).
+### Fase 4 — Motor de Juego en Vanilla ES6+ (Completada)
+- [x] Traducir lógica matemática (`AlgebraLevel`, estrategias Historia/Infinito, fábrica de fichas `±x²`, `±x`, `±1` y `GeometryValidator`).
+- [x] Tablero interactivo con **delegación de eventos** y atributos `data-*`.
+- [x] Gestión de estado local y persistencia segura en `localStorage` (perfiles locales + Salón de la Fama local).
 
 ### Fase 5 — Auditoría Red-Team de Seguridad y Calidad
 - [ ] Auditoría adversarial sobre todo el código JS/DOM: cero `innerHTML`, `outerHTML`, `document.write`, `eval`, `Function()` o atributos `on*`.
