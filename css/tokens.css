@@ -1,0 +1,31 @@
+/* :root Design Tokens (HSL palette, typography scale, spacing) */
+:root {
+  /* Core Warm Pasture Palette (HSL) */
+  --color-bg-canvas: hsl(142, 26%, 94%);
+  --color-bg-surface: hsl(42, 40%, 97%);
+  --color-text-primary: hsl(150, 28%, 16%);
+  --color-text-muted: hsl(150, 14%, 38%);
+  --color-accent-primary: hsl(142, 46%, 34%);
+  --color-accent-primary-hover: hsl(142, 50%, 28%);
+  --color-accent-secondary: hsl(34, 72%, 48%);
+  --color-border-subtle: hsl(140, 18%, 80%);
+
+  /* Typography */
+  --font-family-base: system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.75rem;
+
+  /* Spacing scale */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+
+  /* Radii & borders */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
+  --border-thin: 1px;
+}

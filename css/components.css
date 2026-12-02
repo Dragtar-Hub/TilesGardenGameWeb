@@ -1,0 +1,26 @@
+/* UI Components (BEM) consuming :root design tokens */
+button {
+  cursor: pointer;
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-thin) solid var(--color-accent-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-accent-primary);
+  color: hsl(0, 0%, 100%);
+  transition: background-color 0.2s ease-out, transform 0.15s ease-out;
+}
+
+button:hover {
+  background-color: var(--color-accent-primary-hover);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--color-accent-secondary);
+  outline-offset: 2px;
+}
+
+.app-view {
+  background-color: var(--color-bg-surface);
+  border: var(--border-thin) solid var(--color-border-subtle);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+}
