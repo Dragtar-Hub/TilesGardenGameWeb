@@ -46,23 +46,49 @@
 <body>
   <div class="stage">
     <div id="loader" class="loading-pill">
-      <div>Cargando Tiles Garden (Godot WebAssembly)...</div>
+      <div id="loader-text">Cargando Tiles Garden (Cloudflare / respaldo GitHub)...</div>
     </div>
     <iframe
       id="game-frame"
-      src="https://tilesgardengameweb.enison2400.workers.dev/?v=1ba235bbce"
       title="Tiles Garden"
       allow="autoplay; fullscreen"
       allowfullscreen
     ></iframe>
   </div>
   <script>
+    const VERSION_TAG = '92338f1dd8';
+    const PRIMARY_URL = 'https://tilesgardengameweb.enison2400.workers.dev/?v=' + VERSION_TAG;
+    const BACKUP_URL = 'https://dragtar-hub.github.io/TilesGardenGameWeb/?v=' + VERSION_TAG;
     const frame = document.getElementById('game-frame');
     const loader = document.getElementById('loader');
+    const loaderText = document.getElementById('loader-text');
+
     frame.addEventListener('load', () => {
       loader.classList.add('hidden');
       setTimeout(() => { loader.style.display = 'none'; }, 400);
     });
+
+    (async function bootWithFailover() {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 4000);
+      try {
+        const resp = await fetch(PRIMARY_URL, {
+          method: 'GET',
+          mode: 'cors',
+          cache: 'no-store',
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+        if (resp.ok) {
+          frame.src = PRIMARY_URL;
+          return;
+        }
+      } catch (_err) {
+        clearTimeout(timer);
+      }
+      loaderText.textContent = 'Servidor principal no disponible — iniciando respaldo en GitHub Pages...';
+      frame.src = BACKUP_URL;
+    })();
   </script>
 </body>
 </html>
