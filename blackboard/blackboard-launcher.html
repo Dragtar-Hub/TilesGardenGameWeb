@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https://tilesgardengameweb.enison2400.workers.dev https://dragtar-hub.github.io; frame-src https://tilesgardengameweb.enison2400.workers.dev https://dragtar-hub.github.io; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <title>Tiles Garden Blackboard Edition</title>
+  <link rel="stylesheet" href="css/launcher.css?v=1">
+  <script src="js/failover-launcher.js?v=1" defer></script>
+</head>
+<body>
+  <header class="sr-only">
+    <h1>Tiles Garden Blackboard Ultra Launcher</h1>
+  </header>
+
+  <main class="launcher-stage">
+    <section id="loader" class="loading-overlay" aria-live="polite" aria-busy="true" aria-label="Estado de carga del servidor">
+      <p id="loader-text" class="loading-message">Cargando Tiles Garden (Cloudflare / respaldo GitHub)...</p>
+    </section>
+
+    <iframe
+      id="game-frame"
+      class="game-frame"
+      title="Tiles Garden"
+      allow="autoplay; fullscreen"
+      allowfullscreen
+    ></iframe>
+
+    <noscript>
+      <p class="noscript-message" role="alert">Se requiere JavaScript habilitado para cargar Tiles Garden en Blackboard.</p>
+    </noscript>
+  </main>
+
+  <footer class="sr-only">
+    <p>Tiles Garden Dual-CDN Launcher - COP2830 Web Development I</p>
+  </footer>
+</body>
+</html>

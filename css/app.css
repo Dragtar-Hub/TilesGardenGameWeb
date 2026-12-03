@@ -1,0 +1,142 @@
+/* Main WebGL2 Stage & Status Overlay Styles */
+html,
+body,
+#canvas {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+body {
+  color: var(--text-white);
+  background-color: var(--bg-body);
+  overflow: hidden;
+  touch-action: none;
+  font-family: var(--font-ui);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.app-stage {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+#canvas {
+  display: block;
+}
+
+#canvas:focus {
+  outline: none;
+}
+
+.status-overlay,
+.status-splash,
+.status-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+}
+
+.status-overlay,
+.status-splash {
+  top: 0;
+  bottom: 0;
+}
+
+.splash-figure {
+  margin: 0;
+  display: contents;
+}
+
+.status-overlay {
+  background-color: var(--bg-garden);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  visibility: hidden;
+}
+
+.status-overlay[data-mode="progress"],
+.status-overlay[data-mode="notice"] {
+  visibility: visible;
+}
+
+.status-splash {
+  max-height: 100%;
+  max-width: 100%;
+  margin: auto;
+}
+
+.status-splash.show-image--false {
+  display: none;
+}
+
+.status-splash.fullsize--true {
+  height: 100%;
+  width: 100%;
+  object-fit: contain;
+}
+
+.status-splash.use-filter--false {
+  image-rendering: pixelated;
+}
+
+.status-progress,
+.status-notice {
+  display: none;
+}
+
+.status-overlay[data-mode="progress"] .status-progress {
+  display: block;
+}
+
+.status-overlay[data-mode="notice"] .status-notice {
+  display: block;
+}
+
+.status-progress {
+  bottom: 10%;
+  width: 50%;
+  margin: 0 auto;
+}
+
+.status-notice {
+  background-color: var(--surface-notice);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-notice);
+  color: var(--text-light);
+  font-family: var(--font-ui);
+  line-height: 1.3;
+  margin: 0 2rem;
+  overflow: hidden;
+  padding: 1rem;
+  text-align: center;
+  z-index: 1;
+}
+
+.noscript-banner {
+  position: absolute;
+  inset: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--surface-notice);
+  color: var(--text-white);
+  border-radius: var(--radius-md);
+  padding: 1rem;
+  text-align: center;
+}
