@@ -115,7 +115,7 @@ body {
 	window.fetch = function (input, init) {
 		const url = typeof input === 'string' ? input : (input && input.url ? input.url : '');
 		if (/(?:^|\/)index\.wasm(?:\?.*)?$/.test(url)) {
-			const zbinUrl = url.replace(/index\.wasm(?:\?.*)?$/, 'index.wasm.zbin?v=8ae7c47e0d');
+			const zbinUrl = url.replace(/index\.wasm(?:\?.*)?$/, 'index.wasm.zbin?v=a9af60dfb9');
 			return origFetch(zbinUrl, init).then(function (resp) {
 				if (!resp.ok) return resp;
 				const headers = new Headers(resp.headers);
@@ -127,7 +127,7 @@ body {
 			});
 		}
 		if (/(?:^|\/)index\.pck(?:\?.*)?$/.test(url)) {
-			const pckUrl = url.replace(/index\.pck(?:\?.*)?$/, 'index.pck?v=92338f1dd8');
+			const pckUrl = url.replace(/index\.pck(?:\?.*)?$/, 'index.pck?v=413539624a');
 			return origFetch(pckUrl, init);
 		}
 		return origFetch(input, init);
@@ -136,7 +136,7 @@ body {
 		</script>
 		<script src="index.js?v=33c94cb317"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12461988,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":12470324,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
