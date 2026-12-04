@@ -1,6 +1,11 @@
 "use strict";
 
 (function () {
+  if (window.__TILES_GARDEN_LAUNCHER_BOOTED__) {
+    return;
+  }
+  window.__TILES_GARDEN_LAUNCHER_BOOTED__ = true;
+
   const VERSION_TAG = "85e85e413d";
   const PRIMARY_URL =
     "https://tilesgardengameweb.enison2400.workers.dev/?v=" + VERSION_TAG;
