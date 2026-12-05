@@ -1,6 +1,6 @@
 # Tiles Garden: Algebra Tiles Garden Game (Web & Blackboard Edition)
 
-**COP2830: Web Development I — Capstone Project Submission (Fall 2026)**  
+**COP2830: Web Development I Capstone Project Submission (Fall 2026)**  
 **Team Members (Presentation Order):** Juan Salazar • Juan Ismael Navarrete • Anthony Martínez  
 **Institution:** Department of Software Engineering, Keiser University  
 **Instructor:** Professor Félix Urrutia  
