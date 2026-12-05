@@ -9,7 +9,7 @@
 
 - **Primary Host (Cloudflare Workers):** https://tilesgardengameweb.enison2400.workers.dev/
 - **Automatic Backup Mirror (GitHub Pages):** https://dragtar-hub.github.io/TilesGardenGameWeb/
-- **Production Edge Deployment Repository:** https://github.com/Dragtar-Hub/TilesGardenGameWeb
+- **COMPLETE PROJECT INCLUDING ALL FILES Repository:** https://github.com/Dragtar-Hub/TilesGardenGameWeb
 
 ## Complete Repository Contents
 
